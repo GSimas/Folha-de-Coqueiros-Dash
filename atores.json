@@ -779,7 +779,8 @@
             846,
             842,
             840,
-            831
+            831,
+            887
         ]
     },
     {
@@ -1395,7 +1396,8 @@
             817,
             884,
             886,
-            885
+            885,
+            887
         ]
     },
     {
@@ -1857,7 +1859,8 @@
             856,
             836,
             828,
-            827
+            827,
+            887
         ]
     },
     {
@@ -2137,7 +2140,8 @@
         "Tipo": "Organização",
         "Descricao": "Organização humanitária que recebeu doação da APP da Escola Presidente Roosevelt",
         "Noticias": [
-            293
+            293,
+            887
         ]
     },
     {
@@ -2298,7 +2302,8 @@
             456,
             607,
             624,
-            811
+            811,
+            887
         ]
     },
     {
@@ -2544,7 +2549,8 @@
             819,
             817,
             882,
-            885
+            885,
+            887
         ]
     },
     {
@@ -3360,7 +3366,8 @@
             826,
             821,
             819,
-            883
+            883,
+            887
         ]
     },
     {
@@ -5508,7 +5515,8 @@
             839,
             826,
             880,
-            883
+            883,
+            887
         ]
     },
     {
@@ -5603,7 +5611,8 @@
             815,
             880,
             883,
-            885
+            885,
+            887
         ]
     },
     {
@@ -5680,7 +5689,8 @@
             842,
             826,
             819,
-            883
+            883,
+            887
         ]
     },
     {
@@ -5749,7 +5759,8 @@
         "Noticias": [
             872,
             860,
-            856
+            856,
+            887
         ]
     },
     {
@@ -6886,7 +6897,8 @@
             842,
             826,
             819,
-            883
+            883,
+            887
         ]
     },
     {
@@ -8018,7 +8030,8 @@
         "Noticias": [
             816,
             815,
-            882
+            882,
+            887
         ]
     },
     {
@@ -8433,6 +8446,60 @@
         "Descricao": "No momento, o processo encontra-se em tramitação na Comissão Técnica do Serviço do Patrimônio Histórico, Artístico e Natural do Município (Cotesphan) e, após análise, segue para o Conselho da Cidade.",
         "Noticias": [
             885
+        ]
+    },
+    {
+        "ID_Ator": 554,
+        "Nome": "Charlene Eger",
+        "Tipo": "Pessoa",
+        "Descricao": "Diretora Charlene Eger diz que até o final do ano as obras de infraestrutura no prédio deverão estar concluídas.",
+        "Noticias": [
+            887
+        ]
+    },
+    {
+        "ID_Ator": 555,
+        "Nome": "Projeto Marambolê",
+        "Tipo": "Organização",
+        "Descricao": "As comemorações iniciam às 10h com apresentação da banda do Corpo de Bombeiros de Santa Catarina e, à tarde, a partir das 15h, apresentação do Projeto Marambolê, grupo musical formado por jovens da Vila Aparecida.",
+        "Noticias": [
+            887
+        ]
+    },
+    {
+        "ID_Ator": 556,
+        "Nome": "Corpo de Bombeiros de Santa Catarina",
+        "Tipo": "Organização",
+        "Descricao": "As comemorações iniciam às 10h com apresentação da banda do Corpo de Bombeiros de Santa Catarina e, à tarde, a partir das 15h, apresentação do Projeto Marambolê, grupo musical formado por jovens da Vila Aparecida.",
+        "Noticias": [
+            887
+        ]
+    },
+    {
+        "ID_Ator": 557,
+        "Nome": "EEB",
+        "Tipo": "Organização",
+        "Descricao": "Na próxima segunda-feira, dia 9 de novembro, a Escola de Educação Básica (EEB) Presidente Roosevelt celebra 77 anos de existência.",
+        "Noticias": [
+            887
+        ]
+    },
+    {
+        "ID_Ator": 558,
+        "Nome": "Presidente Roosevelt",
+        "Tipo": "Organização",
+        "Descricao": "Na próxima segunda-feira, dia 9 de novembro, a Escola de Educação Básica (EEB) Presidente Roosevelt celebra 77 anos de existência.",
+        "Noticias": [
+            887
+        ]
+    },
+    {
+        "ID_Ator": 559,
+        "Nome": "Charlene Edna Eger",
+        "Tipo": "Pessoa",
+        "Descricao": "“Não deu tempo de planejar uma programação mais extensa”, diz a diretora Charlene Edna Eger que acaba de assumir a gestão da escola.",
+        "Noticias": [
+            887
         ]
     }
 ]
