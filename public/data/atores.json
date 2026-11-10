@@ -5612,7 +5612,8 @@
             880,
             883,
             885,
-            887
+            887,
+            888
         ]
     },
     {
@@ -8031,7 +8032,8 @@
             816,
             815,
             882,
-            887
+            887,
+            888
         ]
     },
     {
@@ -8454,7 +8456,8 @@
         "Tipo": "Pessoa",
         "Descricao": "Diretora Charlene Eger diz que até o final do ano as obras de infraestrutura no prédio deverão estar concluídas.",
         "Noticias": [
-            887
+            887,
+            888
         ]
     },
     {
@@ -8481,7 +8484,8 @@
         "Tipo": "Organização",
         "Descricao": "Na próxima segunda-feira, dia 9 de novembro, a Escola de Educação Básica (EEB) Presidente Roosevelt celebra 77 anos de existência.",
         "Noticias": [
-            887
+            887,
+            888
         ]
     },
     {
@@ -8490,7 +8494,8 @@
         "Tipo": "Organização",
         "Descricao": "Na próxima segunda-feira, dia 9 de novembro, a Escola de Educação Básica (EEB) Presidente Roosevelt celebra 77 anos de existência.",
         "Noticias": [
-            887
+            887,
+            888
         ]
     },
     {
@@ -8500,6 +8505,51 @@
         "Descricao": "“Não deu tempo de planejar uma programação mais extensa”, diz a diretora Charlene Edna Eger que acaba de assumir a gestão da escola.",
         "Noticias": [
             887
+        ]
+    },
+    {
+        "ID_Ator": 560,
+        "Nome": "Marcelo Silva",
+        "Tipo": "Pessoa",
+        "Descricao": "Quem também estava no ritmo era o bombeiro Marcelo Silva que trabalha na escola há cinco anos.",
+        "Noticias": [
+            888
+        ]
+    },
+    {
+        "ID_Ator": 561,
+        "Nome": "Escola de Educação Básica",
+        "Tipo": "Organização",
+        "Descricao": "Depois de vários anos sem celebrar o seu aniversário, a Escola de Educação Básica (EEB) Presidente Roosevelt estava em festa na manhã desta segunda-feira, dia 9.",
+        "Noticias": [
+            888
+        ]
+    },
+    {
+        "ID_Ator": 562,
+        "Nome": "Banda de Música do Corpo de Bombeiros Militar de Santa Catarina",
+        "Tipo": "Organização",
+        "Descricao": "Acomodados no tradicional pátio coberto, os alunos se divertiram com o repertório da Banda de Música do Corpo de Bombeiros Militar de Santa Catarina (CBMSC).",
+        "Noticias": [
+            888
+        ]
+    },
+    {
+        "ID_Ator": 563,
+        "Nome": "CBMSC",
+        "Tipo": "Organização",
+        "Descricao": "Acomodados no tradicional pátio coberto, os alunos se divertiram com o repertório da Banda de Música do Corpo de Bombeiros Militar de Santa Catarina (CBMSC).",
+        "Noticias": [
+            888
+        ]
+    },
+    {
+        "ID_Ator": 564,
+        "Nome": "Coordenadoria Regional de Educação",
+        "Tipo": "Organização",
+        "Descricao": "Na presença da Coordenadoria Regional de Educação (CRE) de Florianópolis, a diretora Charlene Eger abriu as festividades com a sineta original, um pequeno sino com cabo de madeira que servia para avisar o horário do recr",
+        "Noticias": [
+            888
         ]
     }
 ]
