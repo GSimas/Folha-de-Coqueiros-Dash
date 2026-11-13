@@ -604,7 +604,8 @@
             231,
             327,
             357,
-            408
+            408,
+            890
         ]
     },
     {
@@ -780,7 +781,8 @@
             842,
             840,
             831,
-            887
+            887,
+            889
         ]
     },
     {
@@ -3367,7 +3369,8 @@
             821,
             819,
             883,
-            887
+            887,
+            889
         ]
     },
     {
@@ -4434,7 +4437,8 @@
             752,
             763,
             771,
-            827
+            827,
+            889
         ]
     },
     {
@@ -5613,7 +5617,9 @@
             883,
             885,
             887,
-            888
+            888,
+            890,
+            889
         ]
     },
     {
@@ -5691,7 +5697,8 @@
             826,
             819,
             883,
-            887
+            887,
+            889
         ]
     },
     {
@@ -5761,7 +5768,8 @@
             872,
             860,
             856,
-            887
+            887,
+            889
         ]
     },
     {
@@ -5780,7 +5788,8 @@
         "Descricao": "Leonardo Contin da Costa",
         "Noticias": [
             872,
-            856
+            856,
+            889
         ]
     },
     {
@@ -6387,7 +6396,8 @@
             819,
             883,
             882,
-            885
+            885,
+            889
         ]
     },
     {
@@ -6396,7 +6406,8 @@
         "Tipo": "Local",
         "Descricao": "O primeiro aconteceu na EBM Virgílio dos Reis Várzea, em Canasvieiras, e reuniu os bairros do Norte da Ilha.",
         "Noticias": [
-            858
+            858,
+            890
         ]
     },
     {
@@ -6435,7 +6446,8 @@
         "Tipo": "Local",
         "Descricao": "O primeiro aconteceu na EBM Virgílio dos Reis Várzea, em Canasvieiras, e reuniu os bairros do Norte da Ilha.",
         "Noticias": [
-            858
+            858,
+            890
         ]
     },
     {
@@ -6490,7 +6502,8 @@
         "Descricao": "A Associação dos Moradores de Coqueiros – Pró-Coqueiros, convoca a comunidade de Coqueiros para a Assembleia Geral Extraordinária, a ser realizada no dia 20 de agosto de 2026, no Auditório do CEFID/UDESC, localizado na R",
         "Noticias": [
             856,
-            828
+            828,
+            889
         ]
     },
     {
@@ -6899,7 +6912,9 @@
             826,
             819,
             883,
-            887
+            887,
+            890,
+            889
         ]
     },
     {
@@ -8485,7 +8500,8 @@
         "Descricao": "Na próxima segunda-feira, dia 9 de novembro, a Escola de Educação Básica (EEB) Presidente Roosevelt celebra 77 anos de existência.",
         "Noticias": [
             887,
-            888
+            888,
+            889
         ]
     },
     {
@@ -8495,7 +8511,8 @@
         "Descricao": "Na próxima segunda-feira, dia 9 de novembro, a Escola de Educação Básica (EEB) Presidente Roosevelt celebra 77 anos de existência.",
         "Noticias": [
             887,
-            888
+            888,
+            889
         ]
     },
     {
@@ -8522,7 +8539,8 @@
         "Tipo": "Organização",
         "Descricao": "Depois de vários anos sem celebrar o seu aniversário, a Escola de Educação Básica (EEB) Presidente Roosevelt estava em festa na manhã desta segunda-feira, dia 9.",
         "Noticias": [
-            888
+            888,
+            889
         ]
     },
     {
@@ -8550,6 +8568,69 @@
         "Descricao": "Na presença da Coordenadoria Regional de Educação (CRE) de Florianópolis, a diretora Charlene Eger abriu as festividades com a sineta original, um pequeno sino com cabo de madeira que servia para avisar o horário do recr",
         "Noticias": [
             888
+        ]
+    },
+    {
+        "ID_Ator": 565,
+        "Nome": "Renato da Farmácia",
+        "Tipo": "Pessoa",
+        "Descricao": "Da esquerda para direita: vereador Renato da Farmácia – 2º vice-presidente, vereador Bericó – vice-presidente, vereador Dinho – presidente, vereador Mama – 1º secretário, e vereador Pastrana – 2º secretário.",
+        "Noticias": [
+            890
+        ]
+    },
+    {
+        "ID_Ator": 566,
+        "Nome": "Câmara Municipal de Florianópolis",
+        "Tipo": "Organização",
+        "Descricao": "A Câmara Municipal de Florianópolis elegeu nesta quarta-feira, 11, a nova mesa diretora que ficará responsável pela condução dos trabalhos legislativos no biênio 2027/2028.",
+        "Noticias": [
+            890
+        ]
+    },
+    {
+        "ID_Ator": 567,
+        "Nome": "Carla Ayres",
+        "Tipo": "Pessoa",
+        "Descricao": "A vereadora Carla Ayres (PT) também colocou seu nome à disposição para disputar a presidência e recebeu quatro votos.",
+        "Noticias": [
+            890
+        ]
+    },
+    {
+        "ID_Ator": 568,
+        "Nome": "Ricardo Pastrana",
+        "Tipo": "Pessoa",
+        "Descricao": "Os cargos de secretário serão ocupados pelos vereadores Mamá (União Brasil), eleito 1º secretário, e Ricardo Pastrana (PSD), eleito 2º secretário.",
+        "Noticias": [
+            890
+        ]
+    },
+    {
+        "ID_Ator": 569,
+        "Nome": "Mesa Diretora",
+        "Tipo": "Organização",
+        "Descricao": "Além de Dinho na presidência, também foram eleitos para compor a nova Mesa Diretora os vereadores Bericó (PL), como 1º vice-presidente, e Renato da Farmácia (PSDB), como 2º vice-presidente.",
+        "Noticias": [
+            890
+        ]
+    },
+    {
+        "ID_Ator": 570,
+        "Nome": "União Brasil",
+        "Tipo": "Organização",
+        "Descricao": "O vereador Dinho (União Brasil) foi eleito presidente da Casa, com 18 votos, e sucederá João Cobalchini (MDB), que esteve à frente do Legislativo nas duas últimas gestões.",
+        "Noticias": [
+            890
+        ]
+    },
+    {
+        "ID_Ator": 571,
+        "Nome": "Colégio Presidente Roosevelt",
+        "Tipo": "Organização",
+        "Descricao": "A Associação dos Moradores de Coqueiros – Pró-Coqueiros, convoca a comunidade de Coqueiros para a Assembleia Geral Extraordinária, a ser realizada no dia 18 de novembro de 2026, no Colégio Presidente Roosevelt, localizad",
+        "Noticias": [
+            889
         ]
     }
 ]
