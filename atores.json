@@ -2853,7 +2853,8 @@
             836,
             833,
             825,
-            816
+            816,
+            891
         ]
     },
     {
@@ -6697,7 +6698,8 @@
         "Descricao": "No dia 29, o Instituto Collaço Paulo – Centro de Arte e Educação abre a exposição “Diários Afetivos”, com curadoria de Alice Viana Bononi e no dia 30, a Fundação Hassis, fará a abertura da mostra interativa “Hassis Brinc",
         "Noticias": [
             849,
-            845
+            845,
+            891
         ]
     },
     {
@@ -8631,6 +8633,60 @@
         "Descricao": "A Associação dos Moradores de Coqueiros – Pró-Coqueiros, convoca a comunidade de Coqueiros para a Assembleia Geral Extraordinária, a ser realizada no dia 18 de novembro de 2026, no Colégio Presidente Roosevelt, localizad",
         "Noticias": [
             889
+        ]
+    },
+    {
+        "ID_Ator": 572,
+        "Nome": "Alice Viana Bononi",
+        "Tipo": "Pessoa",
+        "Descricao": "Com curadoria de Alice Viana Bononi, a mostra apresenta obras de Abigail de Andrade (1864–1890), Georgina de Albuquerque (1885–1962), Nicolina Vaz de Assis (1874–1941), Sonia Delaunay (1885–1979) e Suzanne Valadon (1865–",
+        "Noticias": [
+            891
+        ]
+    },
+    {
+        "ID_Ator": 573,
+        "Nome": "Nicolina Vaz de Assis",
+        "Tipo": "Pessoa",
+        "Descricao": "Em Nome Próprio – Autoras” apresenta obras de Abigail de Andrade, Georgina de Albuquerque, Nicolina Vaz de Assis, Sonia Delaunay e Suzanne Valadon no Instituto Collaço Paulo – Centro de Arte e Educação, em",
+        "Noticias": [
+            891
+        ]
+    },
+    {
+        "ID_Ator": 574,
+        "Nome": "Suzanne Valadon",
+        "Tipo": "Pessoa",
+        "Descricao": "Em Nome Próprio – Autoras” apresenta obras de Abigail de Andrade, Georgina de Albuquerque, Nicolina Vaz de Assis, Sonia Delaunay e Suzanne Valadon no Instituto Collaço Paulo – Centro de Arte e Educação, em",
+        "Noticias": [
+            891
+        ]
+    },
+    {
+        "ID_Ator": 575,
+        "Nome": "Sonia Delaunay",
+        "Tipo": "Pessoa",
+        "Descricao": "Em Nome Próprio – Autoras” apresenta obras de Abigail de Andrade, Georgina de Albuquerque, Nicolina Vaz de Assis, Sonia Delaunay e Suzanne Valadon no Instituto Collaço Paulo – Centro de Arte e Educação, em",
+        "Noticias": [
+            891
+        ]
+    },
+    {
+        "ID_Ator": 576,
+        "Nome": "Georgina de Albuquerque",
+        "Tipo": "Pessoa",
+        "Descricao": "Em Nome Próprio – Autoras” apresenta obras de Abigail de Andrade, Georgina de Albuquerque, Nicolina Vaz de Assis, Sonia Delaunay e Suzanne Valadon no Instituto Collaço Paulo – Centro de Arte e Educação, em",
+        "Noticias": [
+            891
+        ]
+    },
+    {
+        "ID_Ator": 577,
+        "Nome": "Abigail de Andrade",
+        "Tipo": "Pessoa",
+        "Descricao": "Em Nome Próprio – Autoras” apresenta obras de Abigail de Andrade, Georgina de Albuquerque, Nicolina Vaz de Assis, Sonia Delaunay e Suzanne Valadon no Instituto Collaço Paulo – Centro de Arte e Educação, em",
+        "Noticias": [
+            891
         ]
     }
 ]
