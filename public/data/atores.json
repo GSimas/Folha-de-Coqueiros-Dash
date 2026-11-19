@@ -5620,7 +5620,8 @@
             887,
             888,
             890,
-            889
+            889,
+            892
         ]
     },
     {
@@ -8687,6 +8688,15 @@
         "Descricao": "Em Nome Próprio – Autoras” apresenta obras de Abigail de Andrade, Georgina de Albuquerque, Nicolina Vaz de Assis, Sonia Delaunay e Suzanne Valadon no Instituto Collaço Paulo – Centro de Arte e Educação, em",
         "Noticias": [
             891
+        ]
+    },
+    {
+        "ID_Ator": 578,
+        "Nome": "Alfa Coqueiros",
+        "Tipo": "Organização",
+        "Descricao": "Para quem já está planejando o ano letivo de 2027, o Alfa Coqueiros convida pais e responsáveis a conhecer uma proposta que une aprendizagem, desenvolvimento e cuidado em todas as etapas da vida escolar.",
+        "Noticias": [
+            892
         ]
     }
 ]
