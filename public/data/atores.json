@@ -1667,7 +1667,8 @@
             657,
             852,
             848,
-            838
+            838,
+            893
         ]
     },
     {
@@ -8697,6 +8698,51 @@
         "Descricao": "Para quem já está planejando o ano letivo de 2027, o Alfa Coqueiros convida pais e responsáveis a conhecer uma proposta que une aprendizagem, desenvolvimento e cuidado em todas as etapas da vida escolar.",
         "Noticias": [
             892
+        ]
+    },
+    {
+        "ID_Ator": 579,
+        "Nome": "Denise Crippa",
+        "Tipo": "Pessoa",
+        "Descricao": "Espaço Denise Crippa,",
+        "Noticias": [
+            893
+        ]
+    },
+    {
+        "ID_Ator": 580,
+        "Nome": "Espaço Mar",
+        "Tipo": "Local",
+        "Descricao": "A festa, que aconteceu no Espaço Mar, da AABB, rendeu muitas fotos e muita alegria.",
+        "Noticias": [
+            893
+        ]
+    },
+    {
+        "ID_Ator": 581,
+        "Nome": "Associação Atlética do Banco do Brasil",
+        "Tipo": "Organização",
+        "Descricao": "na Associação Atlética do Banco do Brasil – AABB,",
+        "Noticias": [
+            893
+        ]
+    },
+    {
+        "ID_Ator": 582,
+        "Nome": "José Greve",
+        "Tipo": "Pessoa",
+        "Descricao": "Quem também prestigiou o evento foi o presidente da AABB, José Greve.",
+        "Noticias": [
+            893
+        ]
+    },
+    {
+        "ID_Ator": 583,
+        "Nome": "Espaço Denise Crippa",
+        "Tipo": "Local",
+        "Descricao": "Espaço Denise Crippa,",
+        "Noticias": [
+            893
         ]
     }
 ]
