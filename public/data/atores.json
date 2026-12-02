@@ -1809,7 +1809,8 @@
             532,
             552,
             630,
-            634
+            634,
+            894
         ]
     },
     {
@@ -3199,7 +3200,8 @@
             819,
             815,
             880,
-            885
+            885,
+            894
         ]
     },
     {
@@ -4210,7 +4212,8 @@
             48,
             53,
             206,
-            217
+            217,
+            894
         ]
     },
     {
@@ -4322,7 +4325,8 @@
             811,
             832,
             830,
-            823
+            823,
+            894
         ]
     },
     {
@@ -4575,7 +4579,8 @@
             684,
             704,
             858,
-            829
+            829,
+            895
         ]
     },
     {
@@ -4810,7 +4815,8 @@
             832,
             827,
             815,
-            879
+            879,
+            894
         ]
     },
     {
@@ -5522,7 +5528,8 @@
             826,
             880,
             883,
-            887
+            887,
+            894
         ]
     },
     {
@@ -5622,7 +5629,8 @@
             888,
             890,
             889,
-            892
+            892,
+            894
         ]
     },
     {
@@ -6172,7 +6180,8 @@
             830,
             827,
             823,
-            821
+            821,
+            894
         ]
     },
     {
@@ -6380,7 +6389,8 @@
             832,
             830,
             827,
-            823
+            823,
+            894
         ]
     },
     {
@@ -6400,7 +6410,8 @@
             883,
             882,
             885,
-            889
+            889,
+            894
         ]
     },
     {
@@ -8743,6 +8754,96 @@
         "Descricao": "Espaço Denise Crippa,",
         "Noticias": [
             893
+        ]
+    },
+    {
+        "ID_Ator": 584,
+        "Nome": "Biblioteca Pública Municipal Professor Barreiros Filho",
+        "Tipo": "Organização",
+        "Descricao": "A Biblioteca Pública Municipal Professor Barreiros Filho, no bairro Estreito, encerra as atividades formativas de 2026 com a II Mostra Cultural, marcada para esta quinta-feira (3) , a partir das 19h.",
+        "Noticias": [
+            895
+        ]
+    },
+    {
+        "ID_Ator": 585,
+        "Nome": "Biblioteca Barreiros Filho",
+        "Tipo": "Organização",
+        "Descricao": "Com mais de 340 alunos atendidos no ano, Biblioteca Barreiros Filho celebra encerramento de oficinas na II Mostra Cultural",
+        "Noticias": [
+            895
+        ]
+    },
+    {
+        "ID_Ator": 586,
+        "Nome": "Aldo Fiala",
+        "Tipo": "Pessoa",
+        "Descricao": "“A proposta é que se tornem futuros Agricultores de Sacada”, diz o professor Aldo Fiala.",
+        "Noticias": [
+            895
+        ]
+    },
+    {
+        "ID_Ator": 587,
+        "Nome": "Flávia Vieira Wilberstaedt",
+        "Tipo": "Pessoa",
+        "Descricao": "Para Flávia Vieira Wilberstaedt, coordenadora da Biblioteca Barreiros Filho, a procura pelas atividades demonstra o vínculo que a comunidade criou com o espaço.",
+        "Noticias": [
+            895
+        ]
+    },
+    {
+        "ID_Ator": 588,
+        "Nome": "Instituto Maratona Cultural",
+        "Tipo": "Organização",
+        "Descricao": "A ação é realizada pela Prefeitura de Florianópolis, Instituto Maratona Cultural, Ministério da Cultura e Governo do Brasil, por meio da Lei Rouanet.",
+        "Noticias": [
+            894
+        ]
+    },
+    {
+        "ID_Ator": 589,
+        "Nome": "Ministério da Cultura",
+        "Tipo": "Organização",
+        "Descricao": "A ação é realizada pela Prefeitura de Florianópolis, Instituto Maratona Cultural, Ministério da Cultura e Governo do Brasil, por meio da Lei Rouanet.",
+        "Noticias": [
+            894
+        ]
+    },
+    {
+        "ID_Ator": 590,
+        "Nome": "Papai Noel",
+        "Tipo": "Pessoa",
+        "Descricao": "Com programação gratuita até 21 de dezembro, ação realizada pela prefeitura conta com apresentações de boi-de-mamão e chegada do Papai Noel.",
+        "Noticias": [
+            894
+        ]
+    },
+    {
+        "ID_Ator": 591,
+        "Nome": "Governo do Brasil",
+        "Tipo": "Organização",
+        "Descricao": "A ação é realizada pela Prefeitura de Florianópolis, Instituto Maratona Cultural, Ministério da Cultura e Governo do Brasil, por meio da Lei Rouanet.",
+        "Noticias": [
+            894
+        ]
+    },
+    {
+        "ID_Ator": 592,
+        "Nome": "Arena de Esportes da Vila Aparecida",
+        "Tipo": "Local",
+        "Descricao": "Arena de Esportes da Vila Aparecida, Servidão Nossa Senhora do Carmo",
+        "Noticias": [
+            894
+        ]
+    },
+    {
+        "ID_Ator": 593,
+        "Nome": "DVA",
+        "Tipo": "Empresa",
+        "Descricao": "O Natal nos Bairros 2026 conta com patrocínio de Engie, Casan, Koerich, Prefeitura de Florianópolis, Dimas, DVA, O Boticário e Quantum Engenharia, além do apoio institucional da CDL Florianópolis.",
+        "Noticias": [
+            894
         ]
     }
 ]
