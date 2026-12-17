@@ -418,27 +418,6 @@ button:disabled {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Tooltip do vis-network: injetado fora da árvore React.
-   -------------------------------------------------------------------------- */
-div.vis-tooltip {
-  position: absolute;
-  visibility: hidden;
-  padding: 10px 12px;
-  white-space: pre-wrap;
-  font-family: 'Manrope', system-ui, sans-serif !important;
-  font-size: 12px !important;
-  line-height: 1.5;
-  color: rgb(var(--ink)) !important;
-  background-color: rgb(var(--elevated) / 0.97) !important;
-  border: 1px solid rgb(var(--line)) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.45);
-  pointer-events: none;
-  z-index: 20;
-  max-width: 320px;
-}
-
 /* React Flow: controles na paleta do tema */
 .react-flow__attribution {
   display: none;

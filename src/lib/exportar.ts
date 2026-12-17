@@ -260,12 +260,12 @@ async function capturar(el: HTMLElement): Promise<HTMLCanvasElement> {
   const saida = document.createElement('canvas');
   const ctx = saida.getContext('2d')!;
 
-  const canvas = el.querySelector('canvas');
-  if (canvas) {
-    // vis-network já desenha na resolução do dispositivo: copia como está.
-    saida.width = canvas.width;
-    saida.height = canvas.height;
-    ctx.drawImage(canvas, 0, 0);
+  const camadas = [...el.querySelectorAll('canvas')].filter((c) => c.width > 0 && c.height > 0);
+  if (camadas.length > 0) {
+    // O Cytoscape.js desenha em camadas, já na resolução do dispositivo: copia todas como estão.
+    saida.width = Math.max(...camadas.map((c) => c.width));
+    saida.height = Math.max(...camadas.map((c) => c.height));
+    for (const c of camadas) ctx.drawImage(c, 0, 0);
     return saida;
   }
 

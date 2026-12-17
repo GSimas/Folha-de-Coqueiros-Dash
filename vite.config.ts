@@ -28,7 +28,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Só o núcleo do React vai num chunk próprio (cache estável entre deploys).
-        // As bibliotecas pesadas (vis-network, Recharts, React Flow, Markdown)
+        // As bibliotecas pesadas (Cytoscape.js, Recharts, React Flow, Markdown)
         // ficam com o chunk lazy do módulo que as usa — agrupá-las à mão fazia
         // dependências compartilhadas puxarem esses chunks para a carga inicial.
         manualChunks(id) {

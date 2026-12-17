@@ -46,7 +46,7 @@ function aplicar(p: Preferencias) {
 
 /**
  * Cores resolvidas dos tokens CSS, para bibliotecas que desenham em canvas/SVG
- * (vis-network, Recharts, React Flow) e não enxergam variáveis CSS.
+ * (Cytoscape.js, Recharts, React Flow) e não enxergam variáveis CSS.
  */
 export interface CoresGrafico {
   escuro: boolean;
@@ -64,7 +64,7 @@ export interface CoresGrafico {
 
 function lerCores(p: Preferencias): CoresGrafico {
   const estilo = getComputedStyle(document.documentElement);
-  // Sintaxe com vírgulas: o parser de cor do vis-network não aceita `rgb(r g b)`.
+  // Sintaxe com vírgulas: o parser de cor do Cytoscape.js não aceita `rgb(r g b)`.
   const cor = (nome: string) =>
     `rgb(${estilo.getPropertyValue(`--${nome}`).trim().split(/\s+/).join(', ')})`;
   return {
