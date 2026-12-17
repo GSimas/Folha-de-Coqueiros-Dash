@@ -288,6 +288,20 @@ export default function MetricsOverview({ noticias, metricas }: MetricsOverviewP
           ) : (
             <p className="vazio">Sem dados temporais no recorte.</p>
           )}
+          {/* Fora do volumeRef: a imagem baixada já desenha a própria legenda. */}
+          {visaoVolume === 'categoria' && categoriasEmpilhadas.length > 0 && (
+            <ul aria-label="Legenda das categorias" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem]">
+              {categoriasEmpilhadas.map((categoria, indice) => (
+                <li key={categoria} className="flex items-center gap-2">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: corDaCategoria(categoria, indice) }}
+                  />
+                  <LinkCategoria nome={categoria} className="text-left text-muted transition hover:text-signal" />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Revelar>
     </section>
