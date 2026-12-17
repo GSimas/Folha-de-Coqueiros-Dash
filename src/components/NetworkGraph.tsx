@@ -4,6 +4,7 @@ import fcose from 'cytoscape-fcose';
 import { Camera, Crosshair, Search } from 'lucide-react';
 import type { ArestaGrafo, GrafoSNA, NoGrafo, TipoRede } from '@/types';
 import { COR_POR_TIPO } from '@/lib/constantes';
+import { movimentoReduzido } from '@/lib/motion';
 import { usePerfis } from '@/lib/perfis';
 import { useCoresGrafico, type CoresGrafico } from '@/lib/preferencias';
 import { BaixarGrafico } from './MenuBaixar';
@@ -95,7 +96,7 @@ const estilos = (c: CoresGrafico): StylesheetJson => [
       'border-color': c.surface,
       label: 'data(label)',
       color: c.ink,
-      'font-family': 'Manrope, sans-serif',
+      'font-family': c.fonte,
       'font-size': (n: cytoscape.NodeSingular) => (n.data('fonte') as number) * c.escala,
       'font-weight': 600,
       'text-valign': 'bottom',
@@ -117,7 +118,7 @@ const estilos = (c: CoresGrafico): StylesheetJson => [
       padding: '24px',
       label: 'data(label)',
       color: c.muted,
-      'font-family': 'DM Mono, monospace',
+      'font-family': c.fonteMono,
       'font-size': 22,
       'text-valign': 'top',
       'text-margin-y': -6,
@@ -314,12 +315,12 @@ export default function NetworkGraph({ grafo, tipo, onMudarTipo, topN, onMudarTo
     const alvo = valor.trim().toLowerCase();
     if (!cy || alvo.length < 2) return;
     const achado = recorte.nos.find((n) => n.label.toLowerCase().includes(alvo));
-    if (achado) cy.animate({ center: { eles: cy.getElementById(achado.id) }, zoom: 1.6 }, { duration: 700 });
+    if (achado) cy.animate({ center: { eles: cy.getElementById(achado.id) }, zoom: 1.6 }, { duration: movimentoReduzido() ? 0 : 700 });
   };
 
   const centralizar = () => {
     const cy = cyRef.current;
-    cy?.animate(enquadramento(cy), { duration: 600 });
+    cy?.animate(enquadramento(cy), { duration: movimentoReduzido() ? 0 : 600 });
   };
 
   return (

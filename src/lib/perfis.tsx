@@ -37,7 +37,7 @@ export function usePerfis(): ContextoPerfis {
 }
 
 const CLASSE_LINK =
-  'rounded-sm text-left underline decoration-line decoration-dotted underline-offset-4 transition hover:text-signal hover:decoration-signal';
+  'link rounded-sm text-left underline decoration-line decoration-dotted underline-offset-4 transition hover:text-signal hover:decoration-signal';
 
 /** Nome de ator clicável; vira texto simples quando não há ator com esse nome. */
 export function LinkAtor({ nome, className = '', children }: { nome: string; className?: string; children?: ReactNode }) {

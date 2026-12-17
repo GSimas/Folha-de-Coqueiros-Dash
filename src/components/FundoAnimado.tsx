@@ -8,7 +8,7 @@ import { usePreferencias } from '@/lib/preferencias';
  * sopra vento nas folhas.
  *
  * Canvas único, fixo atrás do conteúdo. Pausa com a aba oculta e desenha um
- * quadro estático quando "Reduzir movimento" está ativo.
+ * quadro estático com "Pausar animações" e ausente no alto contraste.
  */
 
 interface Folha {
@@ -77,8 +77,8 @@ export default function FundoAnimado() {
     if (!canvas || !ctx) return;
 
     const estatico = preferencias.reduzirMovimento;
-    // Traço mais discreto no claro e no alto contraste (o fundo não pode competir com o texto).
-    const intensidade = (cores.escuro ? 1 : 0.7) * (preferencias.altoContraste ? 0.5 : 1);
+    // Traço mais discreto no claro (o fundo não pode competir com o texto).
+    const intensidade = cores.escuro ? 1 : 0.7;
     const traco = (alfa: number) => comAlfa(cores.signal, alfa * intensidade);
 
     let largura = 0;
@@ -460,6 +460,7 @@ export default function FundoAnimado() {
     };
   }, [cores.signal, cores.canvas, cores.escuro, preferencias.reduzirMovimento, preferencias.altoContraste]);
 
+  if (preferencias.altoContraste) return null;
   return (
     <canvas
       ref={canvasRef}

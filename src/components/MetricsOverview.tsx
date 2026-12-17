@@ -151,7 +151,7 @@ export default function MetricsOverview({ noticias, metricas }: MetricsOverviewP
         </h2>
         <div className="p-5">
           {dadosCategorias.length > 0 ? (
-            <div className="grid items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <div ref={pizzaRef} className="h-[280px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>

@@ -147,7 +147,7 @@ O contexto combina agregados do acervo completo e do recorte filtrado (categoria
 * prompt de sistema com regras de escopo, ética, privacidade, neutralidade política e proibição de inventar fatos ou URLs;
 * saída: canário secreto que derruba respostas que vazem as instruções; links fora das fontes enviadas aparecem como "link não verificado";
 * transparência (ISO/IEC 42001): aviso de IA aceito antes da primeira mensagem, rótulo "Gerado por IA · modelo" em cada resposta;
-* deploy: Content-Security-Policy com `connect-src` restrito aos provedores suportados e sem scripts inline.
+* deploy: Content-Security-Policy com `connect-src` restrito aos provedores suportados e sem scripts inline. A única origem externa de scripts é o VLibras (`vlibras.gov.br` e a pasta do projeto no jsDelivr), o widget de tradução em Libras.
 
 Testes: ver [Testes](#5-testes).
 
@@ -160,7 +160,9 @@ Testes: ver [Testes](#5-testes).
 * **Agenda de eventos** — tipos, pagos vs. gratuitos e tabela detalhada
 * **Banco de atores** — tabela ordenável e paginada (TanStack Table)
 * **Acervo enriquecido** — base completa com filtros e links diretos
-* **Preferências** — tema claro/escuro, tamanho de fonte, alto contraste e movimento reduzido, aplicados antes da primeira pintura
+* **Preferências** — tema claro/escuro e tamanho de fonte, aplicados antes da primeira pintura
+* **Recursos de acessibilidade** — no menu Configurações: alto contraste, fonte mais legível (Atkinson Hyperlegible), mais espaço no texto, links sublinhados, foco reforçado, cursor grande, guia de leitura e pausa das animações; a escolha fica salva no navegador
+* **Tradução em Libras** — botão do widget oficial [VLibras](https://vlibras.gov.br), do governo federal, em todas as páginas. O avatar (~20 MB) só é baixado ao abrir o widget; com ele aberto, o texto clicado é enviado aos servidores do VLibras
 
 ### Desempenho e acessibilidade
 * **Code-splitting** por módulo: o JS inicial caiu de 1,7 MB para cerca de 270 KB (88 KB com gzip)
@@ -249,7 +251,7 @@ O `npm run build` sincroniza `public/data` automaticamente (`prebuild`).
 ### 5. Testes
 
 ```bash
-npm test                                   # 100 testes: guardrails, streaming, contexto, rodadas, Markdown, SNA, busca, perfis, exportação
+npm test                                   # 110 testes: guardrails, streaming, contexto, rodadas, Markdown, SNA, busca, perfis, exportação, preferências
 python3 -m unittest tests/test_automacao.py tests/test_classificador_jev.py  # 40 testes: coleta e classificação (Jev)
 IA_CHAVE=sk-or-v1-… npm run avaliar        # avaliação ao vivo do assistente (gera relatorio-avaliacao.md)
 ```
@@ -282,7 +284,8 @@ A avaliação ao vivo faz 14 perguntas a um modelo real e confere as respostas c
 │   │   ├── Popover.tsx
 │   │   ├── LimiteErro.tsx     # Error boundary por área
 │   │   ├── FiltersDrawer.tsx
-│   │   ├── SettingsMenu.tsx   # Tema, fonte, contraste, movimento
+│   │   ├── SettingsMenu.tsx   # Tema, fonte e recursos de acessibilidade
+│   │   ├── GuiaLeitura.tsx    # Faixa de leitura que segue o mouse
 │   │   ├── FundoAnimado.tsx   # Rede animada de fundo (canvas)
 │   │   ├── SeletorModelo.tsx  # Combobox de modelos de IA
 │   │   ├── MetricsOverview.tsx
@@ -321,7 +324,7 @@ A avaliação ao vivo faz 14 perguntas a um modelo real e confere as respostas c
 │   │   ├── rotas.ts           # Roteamento por hash e catálogo de módulos
 │   │   ├── motion.tsx         # Animações de entrada e contagem
 │   │   ├── precarregar.ts     # Imports dos chunks sob demanda
-│   │   ├── preferencias.tsx   # Tema, fonte, contraste, movimento
+│   │   ├── preferencias.tsx   # Tema, fonte e recursos de acessibilidade
 │   │   └── constantes.ts
 │   ├── types/index.ts
 │   ├── App.tsx

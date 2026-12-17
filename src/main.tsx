@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import GuiaLeitura from './components/GuiaLeitura';
 import { PreferenciasProvider } from './lib/preferencias';
 import { ligarIluminacao } from './lib/motion';
 import { IAProvider } from './lib/ia/conexao';
@@ -19,6 +20,7 @@ createRoot(container).render(
       <IAProvider>
         <App />
       </IAProvider>
+      <GuiaLeitura />
     </PreferenciasProvider>
   </StrictMode>,
 );

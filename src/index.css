@@ -6,9 +6,10 @@
    Tokens de tema
    Cores em canais RGB ("r g b") para aceitar os modificadores de opacidade do
    Tailwind (`bg-signal/15`). Os atributos em <html> são aplicados antes da
-   primeira pintura pelo script inline de index.html:
+   primeira pintura por public/preferencias.js:
      data-tema="claro|escuro" · data-contraste="normal|alto"
      data-fonte="p|m|g"       · data-movimento="normal|reduzido"
+   e os demais recursos de acessibilidade, no fim deste arquivo.
    ========================================================================== */
 @layer base {
   :root,
@@ -49,7 +50,8 @@
     --brand-900: 20 44 73;
   }
 
-  [data-tema='escuro'] {
+  [data-tema='escuro'],
+  [data-contraste='alto'] {
     color-scheme: dark;
     --canvas: 7 13 20;
     --surface: 11 19 29;
@@ -86,44 +88,26 @@
     --brand-900: 226 237 249;
   }
 
-  /* Alto contraste: texto secundário e linhas mais fortes, sinal mais saturado. */
-  [data-tema='claro'][data-contraste='alto'] {
-    --canvas: 255 255 255;
-    --surface: 255 255 255;
-    --ink: 0 0 0;
-    --muted: 34 44 56;
-    --faint: 62 72 84;
-    --line: 96 106 118;
-    --signal: 14 62 130;
-    --slate-200: 150 158 168;
-    --slate-300: 110 120 132;
-    --slate-400: 70 80 92;
-    --slate-500: 50 60 72;
-    --slate-600: 30 38 48;
-    --slate-700: 16 22 30;
-    --brand-600: 18 60 116;
-    --brand-700: 12 48 96;
-    --grade-forca: 0.08;
-  }
-
-  [data-tema='escuro'][data-contraste='alto'] {
+  /* Alto contraste: parte do tema escuro, com fundo preto, texto branco e
+     amarelo para links e destaques, qualquer que seja o tema escolhido. */
+  [data-contraste='alto'] {
     --canvas: 0 0 0;
-    --surface: 3 6 10;
-    --elevated: 10 16 24;
+    --surface: 0 0 0;
+    --elevated: 0 0 0;
     --ink: 255 255 255;
-    --muted: 214 223 234;
-    --faint: 176 188 202;
-    --line: 118 134 154;
-    --signal: 166 210 255;
+    --muted: 235 240 246;
+    --faint: 200 208 218;
+    --line: 150 160 174;
+    --signal: 255 225 0;
+    --signal-ink: 0 0 0;
     --slate-200: 84 100 120;
     --slate-300: 110 126 146;
     --slate-400: 168 180 196;
     --slate-500: 192 203 216;
     --slate-600: 214 222 232;
     --slate-700: 232 238 244;
-    --brand-600: 176 210 248;
-    --brand-700: 200 225 252;
-    --grade-forca: 0.08;
+    --brand-600: 255 225 0;
+    --brand-700: 255 235 90;
   }
 
   /* Tamanho de fonte: todo o layout usa rem, então escala junto. */
@@ -434,4 +418,75 @@ button:disabled {
 }
 .react-flow__controls-button:hover {
   background: rgb(var(--slate-100)) !important;
+}
+
+/* ==========================================================================
+   Recursos de acessibilidade (menu Configurações)
+   Regras com !important de propósito: a escolha da pessoa vence o design.
+   ========================================================================== */
+
+/* Alto contraste: sem textura no fundo e links sempre em amarelo. */
+[data-contraste='alto'] .fundo {
+  display: none;
+}
+[data-contraste='alto'] :is(a:not(.botao-primario), .link) {
+  color: rgb(var(--signal));
+}
+
+/* Fonte mais legível: uma família só, aberta, e sem itálico (difícil na dislexia). */
+[data-legibilidade='alta'] * {
+  font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif !important;
+  font-style: normal !important;
+}
+
+/* Mais espaço no texto: letras, palavras e parágrafos da WCAG 1.4.12, com linhas mais folgadas. */
+[data-espaco='amplo'] body * {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+  line-height: 1.8 !important;
+}
+[data-espaco='amplo'] body :is(h1, h2, h3, h1 *, h2 *, h3 *) {
+  line-height: 1.5 !important;
+}
+[data-espaco='amplo'] p + p {
+  margin-top: 0.75em;
+}
+[data-espaco='amplo'] .markdown p + * {
+  margin-top: 2em;
+}
+
+[data-links='sublinhados'] :is(a, .link) {
+  text-decoration: underline solid currentColor !important;
+  text-decoration-thickness: 0.1em !important;
+  text-underline-offset: 0.25em !important;
+}
+
+/* Foco reforçado: moldura grossa, separada do elemento por um anel na cor do fundo. */
+[data-foco='reforcado'] :focus-visible {
+  outline: 4px solid rgb(var(--signal)) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px rgb(var(--canvas)) !important;
+}
+
+/* Cursor grande: preto com contorno branco, visível em qualquer fundo. */
+[data-cursor='grande'],
+[data-cursor='grande'] * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='48' viewBox='0 0 36 48'%3E%3Cg fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M3 3v36l9-8 6 14 7-3-6-13h12z'/%3E%3C/g%3E%3C/svg%3E") 3 3,
+    auto !important;
+}
+[data-cursor='grande']
+  :is(a, button, summary, label, select, [role='button'], input:is([type='range'], [type='checkbox'], [type='radio']), [style*='cursor: pointer']),
+[data-cursor='grande']
+  :is(a, button, summary, label, [role='button'], [style*='cursor: pointer'])
+  * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewBox='0 0 40 48'%3E%3Cg fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M13 4a4 4 0 0 1 8 0v15l12 3c3 1 4 3 4 6l-2 10c-1 4-3 7-8 7h-7c-3 0-5-1-7-4L4 30c-2-3 2-6 5-4l4 3z'/%3E%3C/g%3E%3C/svg%3E") 17 3,
+    pointer !important;
+}
+[data-cursor='grande']
+  :is(textarea, input:not([type='range'], [type='checkbox'], [type='radio'])) {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='48' viewBox='0 0 24 48'%3E%3Cg fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M3 3h7l2 2 2-2h7v5h-6v32h6v5h-7l-2-2-2 2H3v-5h6V8H3z'/%3E%3C/g%3E%3C/svg%3E") 12 24,
+    text !important;
 }

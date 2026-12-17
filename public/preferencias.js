@@ -24,4 +24,16 @@
     (p.reduzirMovimento == null && mq('(prefers-reduced-motion: reduce)'))
       ? 'reduzido'
       : 'normal';
+  // Demais recursos de acessibilidade: desligados até alguém ligar.
+  // [preferência, atributo, valor ligado], como em RECURSOS (src/lib/preferencias.tsx).
+  [
+    ['fonteLegivel', 'legibilidade', 'alta'],
+    ['espacoTexto', 'espaco', 'amplo'],
+    ['sublinharLinks', 'links', 'sublinhados'],
+    ['focoReforcado', 'foco', 'reforcado'],
+    ['cursorGrande', 'cursor', 'grande'],
+    ['guiaLeitura', 'guia', 'ativa'],
+  ].forEach(function (x) {
+    r.dataset[x[1]] = p[x[0]] === true ? x[2] : 'normal';
+  });
 })();

@@ -9,7 +9,7 @@ const escala = (prefixo) =>
 
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
-  darkMode: ['selector', '[data-tema="escuro"]'],
+  darkMode: ['selector', ':is([data-tema="escuro"], [data-contraste="alto"])'],
   theme: {
     extend: {
       colors: {

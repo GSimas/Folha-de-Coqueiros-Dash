@@ -1,12 +1,36 @@
 import { useCallback, useId, useRef, useState } from 'react';
-import { Contrast, Moon, Settings, Sun, Wind } from 'lucide-react';
-import { usePreferencias, type TamanhoFonte } from '@/lib/preferencias';
+import {
+  Contrast,
+  Focus,
+  Moon,
+  MousePointer2,
+  Pause,
+  ScanLine,
+  Settings,
+  Space,
+  Sun,
+  Type,
+  Underline,
+  type LucideIcon,
+} from 'lucide-react';
+import { usePreferencias, type Recurso, type TamanhoFonte } from '@/lib/preferencias';
 import { useDispensar, usePresenca } from '@/lib/motion';
 
 const FONTES: Array<{ valor: TamanhoFonte; rotulo: string; amostra: string }> = [
   { valor: 'p', rotulo: 'Pequeno', amostra: 'text-xs' },
   { valor: 'm', rotulo: 'Médio', amostra: 'text-sm' },
   { valor: 'g', rotulo: 'Grande', amostra: 'text-lg' },
+];
+
+const ACESSIBILIDADE: Array<{ recurso: Recurso; rotulo: string; descricao: string; Icone: LucideIcon }> = [
+  { recurso: 'altoContraste', rotulo: 'Alto contraste', descricao: 'Fundo preto, texto branco, links em amarelo.', Icone: Contrast },
+  { recurso: 'fonteLegivel', rotulo: 'Fonte mais legível', descricao: 'Letras mais abertas, para baixa visão e dislexia.', Icone: Type },
+  { recurso: 'espacoTexto', rotulo: 'Mais espaço no texto', descricao: 'Entre linhas, letras, palavras e parágrafos.', Icone: Space },
+  { recurso: 'sublinharLinks', rotulo: 'Sublinhar links', descricao: 'Links não dependem só da cor.', Icone: Underline },
+  { recurso: 'focoReforcado', rotulo: 'Foco reforçado', descricao: 'Moldura grossa no item com o foco do teclado.', Icone: Focus },
+  { recurso: 'cursorGrande', rotulo: 'Cursor grande', descricao: 'Ponteiro do mouse maior.', Icone: MousePointer2 },
+  { recurso: 'guiaLeitura', rotulo: 'Guia de leitura', descricao: 'Faixa que acompanha o mouse na linha lida.', Icone: ScanLine },
+  { recurso: 'reduzirMovimento', rotulo: 'Pausar animações', descricao: 'Sem movimentos e transições.', Icone: Pause },
 ];
 
 function Interruptor({
@@ -20,7 +44,7 @@ function Interruptor({
   descricao: string;
   ligado: boolean;
   onAlternar: () => void;
-  Icone: typeof Contrast;
+  Icone: LucideIcon;
 }) {
   return (
     <button
@@ -62,7 +86,8 @@ export default function SettingsMenu() {
   useDispensar(raizRef, aberto, fechar);
 
   return (
-    <div ref={raizRef} className="relative">
+    // No celular o painel se ancora no cabeçalho inteiro, para caber na tela.
+    <div ref={raizRef} className="sm:relative">
       <button
         type="button"
         onClick={() => setAberto((v) => !v)}
@@ -83,7 +108,7 @@ export default function SettingsMenu() {
           id={idPainel}
           role="dialog"
           aria-label="Configurações de exibição"
-          className={`absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[19rem] origin-top-right border border-line bg-elevated/95 p-2 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.5)] backdrop-blur-xl
+          className={`absolute inset-x-3 top-[calc(100%+0.6rem)] z-50 max-h-[calc(100dvh-6rem)] origin-top-right overflow-y-auto overscroll-contain sm:inset-x-auto sm:right-0 sm:w-[38rem] border border-line bg-elevated p-2 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.5)]
                       transition duration-200 ease-suave
                       ${visivel ? 'translate-y-0 scale-100 opacity-100' : '-translate-y-1 scale-[0.97] opacity-0'}`}
         >
@@ -95,13 +120,14 @@ export default function SettingsMenu() {
                 ['escuro', 'Escuro', Moon],
               ] as const
             ).map(([valor, rotulo, Icone]) => {
-              const ativo = preferencias.tema === valor;
+              // O alto contraste substitui os dois temas; escolher um deles o desliga.
+              const ativo = !preferencias.altoContraste && preferencias.tema === valor;
               return (
                 <button
                   key={valor}
                   type="button"
                   aria-pressed={ativo}
-                  onClick={() => atualizar({ tema: valor })}
+                  onClick={() => atualizar({ tema: valor, altoContraste: false })}
                   className={`flex items-center justify-center gap-2 rounded-sm border px-3 py-2 text-sm font-medium transition ${
                     ativo
                       ? 'border-signal/60 bg-signal/10 text-signal'
@@ -139,21 +165,15 @@ export default function SettingsMenu() {
           </div>
 
           <p className="rotulo px-2 pb-1 pt-4">Acessibilidade</p>
-          <div className="px-0.5 pb-1">
-            <Interruptor
-              rotulo="Alto contraste"
-              descricao="Texto e bordas mais fortes"
-              ligado={preferencias.altoContraste}
-              onAlternar={() => atualizar({ altoContraste: !preferencias.altoContraste })}
-              Icone={Contrast}
-            />
-            <Interruptor
-              rotulo="Reduzir movimento"
-              descricao="Desliga animações e transições"
-              ligado={preferencias.reduzirMovimento}
-              onAlternar={() => atualizar({ reduzirMovimento: !preferencias.reduzirMovimento })}
-              Icone={Wind}
-            />
+          <div className="grid gap-x-3 px-0.5 pb-1 sm:grid-cols-2">
+            {ACESSIBILIDADE.map(({ recurso, ...item }) => (
+              <Interruptor
+                key={recurso}
+                {...item}
+                ligado={preferencias[recurso]}
+                onAlternar={() => atualizar({ [recurso]: !preferencias[recurso] })}
+              />
+            ))}
           </div>
 
           <p className="border-t border-line px-2 pb-1 pt-2.5 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-faint">

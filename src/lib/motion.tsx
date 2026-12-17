@@ -26,7 +26,8 @@ export function usePresenca(aberto: boolean, duracaoMs = 280) {
   return { montado, visivel };
 }
 
-const movimentoReduzido = () => document.documentElement.dataset.movimento === 'reduzido';
+/** "Pausar animações" ligado: animações feitas em JavaScript devem saltar direto ao fim. */
+export const movimentoReduzido = () => document.documentElement.dataset.movimento === 'reduzido';
 
 /**
  * Anima um número do valor exibido até `alvo` com desaceleração — de 0 na

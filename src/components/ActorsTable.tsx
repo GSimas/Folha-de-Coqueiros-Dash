@@ -76,7 +76,7 @@ function TabelaAtores({ atores }: { atores: AtorComSNA[] }) {
                 <button
                   type="button"
                   onClick={() => abrirAtor(ator.id)}
-                  className="rounded-sm text-left font-medium text-ink underline decoration-line underline-offset-4 transition hover:text-signal hover:decoration-signal"
+                  className="link rounded-sm text-left font-medium text-ink underline decoration-line underline-offset-4 transition hover:text-signal hover:decoration-signal"
                 >
                   {ator.nome}
                 </button>

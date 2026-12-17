@@ -1,24 +1,41 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
 /**
- * Preferências de interface (tema, fonte, contraste, movimento).
+ * Preferências de interface (tema, tamanho da fonte e recursos de acessibilidade).
  *
  * O estado vive nos atributos `data-*` de <html>, que o CSS consome. O script
- * inline de index.html os aplica antes da primeira pintura — e define os
+ * public/preferencias.js os aplica antes da primeira pintura — e define os
  * padrões quando não há escolha salva —, então aqui apenas os lemos ao iniciar.
  */
 
 export type Tema = 'claro' | 'escuro';
 export type TamanhoFonte = 'p' | 'm' | 'g';
 
-export interface Preferencias {
+/**
+ * Recursos de acessibilidade liga/desliga: atributo `data-*` e valor quando
+ * ligado (desligado é sempre "normal"). Espelhado em public/preferencias.js.
+ */
+export const RECURSOS = {
+  altoContraste: ['contraste', 'alto'],
+  fonteLegivel: ['legibilidade', 'alta'],
+  espacoTexto: ['espaco', 'amplo'],
+  sublinharLinks: ['links', 'sublinhados'],
+  focoReforcado: ['foco', 'reforcado'],
+  cursorGrande: ['cursor', 'grande'],
+  guiaLeitura: ['guia', 'ativa'],
+  reduzirMovimento: ['movimento', 'reduzido'],
+} as const;
+export type Recurso = keyof typeof RECURSOS;
+const LISTA_RECURSOS = Object.entries(RECURSOS) as Array<[Recurso, readonly [string, string]]>;
+
+export interface Preferencias extends Record<Recurso, boolean> {
   tema: Tema;
   fonte: TamanhoFonte;
-  altoContraste: boolean;
-  reduzirMovimento: boolean;
 }
 
 const CHAVE = 'folha:preferencias';
+/** Desenhada pelo Braille Institute para baixa visão; a mesma família está em index.css. */
+const FONTE_LEGIVEL = 'Atkinson Hyperlegible Next, sans-serif';
 const ESCALA_FONTE: Record<TamanhoFonte, number> = { p: 14 / 16, m: 1, g: 18 / 16 };
 
 function lerDoDocumento(): Preferencias {
@@ -26,8 +43,10 @@ function lerDoDocumento(): Preferencias {
   return {
     tema: d.tema === 'claro' ? 'claro' : 'escuro',
     fonte: d.fonte === 'p' || d.fonte === 'g' ? d.fonte : 'm',
-    altoContraste: d.contraste === 'alto',
-    reduzirMovimento: d.movimento === 'reduzido',
+    ...(Object.fromEntries(LISTA_RECURSOS.map(([r, [atributo, ligado]]) => [r, d[atributo] === ligado])) as Record<
+      Recurso,
+      boolean
+    >),
   };
 }
 
@@ -35,8 +54,7 @@ function aplicar(p: Preferencias) {
   const d = document.documentElement.dataset;
   d.tema = p.tema;
   d.fonte = p.fonte;
-  d.contraste = p.altoContraste ? 'alto' : 'normal';
-  d.movimento = p.reduzirMovimento ? 'reduzido' : 'normal';
+  for (const [r, [atributo, ligado]] of LISTA_RECURSOS) d[atributo] = p[r] ? ligado : 'normal';
   try {
     localStorage.setItem(CHAVE, JSON.stringify(p));
   } catch {
@@ -60,6 +78,9 @@ export interface CoresGrafico {
   signal: string;
   /** Multiplicador do tamanho de fonte escolhido (1 = médio). */
   escala: number;
+  /** Famílias tipográficas, para texto desenhado em canvas. */
+  fonte: string;
+  fonteMono: string;
 }
 
 function lerCores(p: Preferencias): CoresGrafico {
@@ -68,7 +89,8 @@ function lerCores(p: Preferencias): CoresGrafico {
   const cor = (nome: string) =>
     `rgb(${estilo.getPropertyValue(`--${nome}`).trim().split(/\s+/).join(', ')})`;
   return {
-    escuro: p.tema === 'escuro',
+    // O alto contraste tem fundo preto em qualquer tema.
+    escuro: p.tema === 'escuro' || p.altoContraste,
     canvas: cor('canvas'),
     surface: cor('surface'),
     elevated: cor('elevated'),
@@ -78,6 +100,8 @@ function lerCores(p: Preferencias): CoresGrafico {
     line: cor('line'),
     signal: cor('signal'),
     escala: ESCALA_FONTE[p.fonte],
+    fonte: p.fonteLegivel ? FONTE_LEGIVEL : 'Manrope, sans-serif',
+    fonteMono: p.fonteLegivel ? FONTE_LEGIVEL : 'DM Mono, monospace',
   };
 }
 

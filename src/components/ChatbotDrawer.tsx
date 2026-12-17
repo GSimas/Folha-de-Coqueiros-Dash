@@ -21,7 +21,7 @@ import { useAssistente } from '@/hooks/useAssistente';
 import { useIA } from '@/lib/ia/conexao';
 import { LIMITES } from '@/lib/ia/guardrails';
 import { PROVEDORES, PROVEDORES_BYOK, type IdProvedor } from '@/lib/ia/provedores';
-import { useFocoPreso, usePresenca } from '@/lib/motion';
+import { movimentoReduzido, useFocoPreso, usePresenca } from '@/lib/motion';
 import Markdown from './Markdown';
 import { criarDicionario } from '@/lib/entidades';
 import SeletorModelo from './SeletorModelo';
@@ -387,7 +387,7 @@ export default function ChatbotDrawer({
   }, [aberto, focarConexao]);
 
   useEffect(() => {
-    fimDaListaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    fimDaListaRef.current?.scrollIntoView({ behavior: movimentoReduzido() ? 'instant' : 'smooth', block: 'end' });
   }, [mensagens]);
 
   useEffect(() => {
