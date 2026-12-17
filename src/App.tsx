@@ -17,7 +17,7 @@ import { useIA } from '@/lib/ia/conexao';
 import type { AtorComSNA, Filtros, MetricasGerais, TipoRede } from '@/types';
 
 // Cada módulo, o perfil e o assistente viram chunks próprios: a página inicial
-// não baixa nem executa vis-network, Recharts, React Flow, TanStack Table nem Markdown.
+// não baixa nem executa Cytoscape.js, Recharts, React Flow, TanStack Table nem Markdown.
 const MetricsOverview = lazy(() => import('@/components/MetricsOverview'));
 const WordCloud = lazy(() => import('@/components/WordCloud'));
 const EventsPanel = lazy(() => import('@/components/EventsPanel'));
@@ -410,10 +410,10 @@ export default function App() {
               Site ↗
             </a>
             <a
-              href="https://github.com/GSimas"
+              href="https://github.com/GSimas/Folha-de-Coqueiros-Dash"
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="GitHub"
+              aria-label="Repositório no GitHub"
               className="botao-icone"
             >
               <GithubIcon size={16} />

@@ -1,4 +1,15 @@
-# 🗞️ Dashboard Analítico e IA — Folha de Coqueiros
+<div align="center">
+
+<a href="https://folhadecoqueiros.scientata.com"><img src="public/folhadecoqueiros-logo.jpg" alt="Folha de Coqueiros" width="260"></a>
+
+# Dashboard Analítico e IA — Folha de Coqueiros
+
+**[Abrir o painel](https://folhadecoqueiros.scientata.com)** · [Jornal](https://folhadecoqueiros.com.br) · [Reportar um problema](https://github.com/GSimas/Folha-de-Coqueiros-Dash/issues)
+
+[![Coleta de notícias](https://github.com/GSimas/Folha-de-Coqueiros-Dash/actions/workflows/coleta_noticias.yml/badge.svg)](https://github.com/GSimas/Folha-de-Coqueiros-Dash/actions/workflows/coleta_noticias.yml)
+[![Último commit](https://img.shields.io/github/last-commit/GSimas/Folha-de-Coqueiros-Dash?logo=github&label=%C3%BAltimo%20commit)](https://github.com/GSimas/Folha-de-Coqueiros-Dash/commits/main)
+[![Issues](https://img.shields.io/github/issues/GSimas/Folha-de-Coqueiros-Dash?logo=github)](https://github.com/GSimas/Folha-de-Coqueiros-Dash/issues)
+[![Stars](https://img.shields.io/github/stars/GSimas/Folha-de-Coqueiros-Dash?logo=github)](https://github.com/GSimas/Folha-de-Coqueiros-Dash)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB.svg?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg?logo=typescript&logoColor=white)
@@ -6,9 +17,13 @@
 ![Netlify](https://img.shields.io/badge/Netlify-static-00C7B7.svg?logo=netlify&logoColor=white)
 ![OpenRouter](https://img.shields.io/badge/IA-OpenRouter_%7C_BYOK-6f9fd8.svg)
 
+</div>
+
 Painel de inteligência territorial sobre o acervo histórico do jornal local **Folha de Coqueiros** (Florianópolis/SC). Combina análise de redes sociais, dinâmica de sistemas e IA generativa para revelar o panorama editorial, social e de infraestrutura do bairro.
 
-> **Migração:** esta é a versão React + TypeScript + Vite, sucessora do painel original em Python/Streamlit. O pipeline Python de coleta e classificação (`automacao.py`, `classificador_jev.py`) segue sendo a fonte dos dados; o frontend consome os JSONs já processados. `Geral.py` e `api/` são legado da versão Streamlit.
+Em dezembro de 2026, o acervo reúne **896 notícias** (de fevereiro de 2022 a novembro de 2026) e **593 atores**, e cresce sozinho com a coleta automática.
+
+> **Migração:** esta é a versão React + TypeScript + Vite, sucessora do painel original em Python/Streamlit. O pipeline Python de coleta e classificação (`automacao.py`, `classificador_jev.py`) segue sendo a fonte dos dados; o frontend consome os JSONs já processados. Os arquivos que restaram da versão Streamlit estão listados em [Legado](#legado-streamlit).
 
 ---
 
@@ -62,7 +77,7 @@ flowchart TB
   IA["Provedores de IA<br/>OpenRouter (OAuth PKCE) ou BYOK:<br/>OpenAI · Anthropic · Gemini · DeepSeek…"]
 
   JSON -->|commit automático| REPO
-  NETLIFY -->|"HTML + chunk inicial (~266 KB)"| SHELL
+  NETLIFY -->|"HTML + JS inicial (~270 KB)"| SHELL
   RAG <-->|"streaming direto,<br/>chave fica no navegador"| IA
   CAUSAL <--> IA
 ```
@@ -87,7 +102,13 @@ Cada módulo é um chunk separado, carregado só quando a rota é aberta; o assi
 ## ✨ Os três pilares
 
 ### 1. 🕸️ Análise de Redes Sociais (SNA)
-Grafo interativo de coocorrência entre atores (Pessoas, Organizações, Locais, Empresas) e entre palavras-chave, renderizado com **vis-network** e física Barnes-Hut estabilizada.
+Grafo interativo de coocorrência entre atores (Pessoas, Organizações, Locais, Empresas) e entre palavras-chave, renderizado com **Cytoscape.js** e layout de forças **fCoSE**.
+
+* **Arranjos** — *Forças* (quem divide mais notícias fica mais perto), *Grupos* (uma caixa por tipo de ator) e *Concêntrico* (os mais conectados no centro)
+* **Em comum ≥ N** — quantas notícias dois nós precisam dividir para serem ligados (padrão: 2); nós sem conexão são omitidos
+* **Nós** — de 10 a 600, o suficiente para o acervo inteiro
+
+No arranjo por forças, a distância usa o cosseno de Salton (notícias em comum ÷ √ do produto das citações), para que os atores muito citados não puxem todos os outros para o centro.
 
 As métricas de SNA são calculadas **no browser, em TypeScript puro** (`src/lib/sna.ts`), replicando fielmente o comportamento padrão do NetworkX:
 
@@ -134,7 +155,7 @@ Testes: ver [Testes](#5-testes).
 * **Busca global** — `⌘K` / `Ctrl+K` ou `/` no cabeçalho: atores, palavras-chave, notícias e categorias de todo o acervo, sem acento e sem diferenciar maiúsculas
 * **Perfis** — janela com série temporal de citações, assuntos, conexões, temas, eventos e notícias de cada ator, tema, categoria ou tipo de evento; clicáveis em todo o painel
 * **Exportação** — tabelas em CSV/XLSX e gráficos em JPG (com fundo) ou PNG (sem fundo), gerados no navegador e sem dependências
-* **KPIs e volume temporal** — agregado ou empilhado por categoria (Recharts)
+* **KPIs e volume temporal** — agregado ou empilhado por categoria, com legenda clicável que abre o perfil da categoria (Recharts)
 * **Nuvem de palavras** — clicável, abre o perfil do tema
 * **Agenda de eventos** — tipos, pagos vs. gratuitos e tabela detalhada
 * **Banco de atores** — tabela ordenável e paginada (TanStack Table)
@@ -142,7 +163,7 @@ Testes: ver [Testes](#5-testes).
 * **Preferências** — tema claro/escuro, tamanho de fonte, alto contraste e movimento reduzido, aplicados antes da primeira pintura
 
 ### Desempenho e acessibilidade
-* **Code-splitting** por módulo: o JS inicial caiu de 1,7 MB para 266 KB
+* **Code-splitting** por módulo: o JS inicial caiu de 1,7 MB para cerca de 270 KB (88 KB com gzip)
 * **Error boundaries** por área (`LimiteErro.tsx`): uma falha no grafo não derruba o resto
 * **WCAG 2.1 AA**: hierarquia de títulos, foco preso em diálogos, live regions e link de pular para o conteúdo
 
@@ -152,14 +173,16 @@ Testes: ver [Testes](#5-testes).
 
 | Camada | Tecnologia |
 |---|---|
-| Build | Vite + TypeScript (`strict`) |
+| Build | Vite 8 + TypeScript (`strict`) |
 | UI | React 19, Tailwind CSS, Lucide |
-| Redes | vis-network + vis-data |
+| Redes | Cytoscape.js + cytoscape-fcose |
 | Diagrama causal | @xyflow/react (React Flow) + dagre |
 | Gráficos | Recharts |
 | Tabelas | @tanstack/react-table |
 | IA | OpenRouter (OAuth PKCE) ou BYOK, direto do navegador — sem backend |
 | Concorrência | Web Worker (métricas SNA) |
+| Coleta | Python 3.12 (requests, BeautifulSoup) no GitHub Actions |
+| Classificação | Jev (TypeSafe), com LLM via OpenRouter ou Gemini como alternativa |
 | Testes | Vitest, axe-core, unittest (Python) |
 | Hospedagem | Netlify (estático) |
 
@@ -168,7 +191,11 @@ Testes: ver [Testes](#5-testes).
 ## 🚀 Instalação e execução
 
 ### 1. Dependências
+Requer **Node.js 20.19+ ou 22.12+** (exigência do Vite 8; o Netlify usa o 22).
+
 ```bash
+git clone https://github.com/GSimas/Folha-de-Coqueiros-Dash.git
+cd Folha-de-Coqueiros-Dash
 npm install
 ```
 
@@ -206,13 +233,24 @@ Configure em **Settings → Secrets and variables → Actions**:
 | `GEMINI_API_KEY` | secret | Alternativa por LLM, usada só sem as anteriores. |
 | `IA_MODELO` / `IA_CLASSIFICADOR` | variable | Opcional: modelo do LLM; `llm` força o LLM mesmo com a chave TypeSafe. |
 
-Se a IA falhar (chave inválida, cota), a coleta é salva mesmo assim e o workflow fica **vermelho** — o GitHub avisa por e-mail. Localmente: `python automacao.py --sem-ia` só coleta. O `npm run build` sincroniza `public/data` automaticamente (`prebuild`).
+Na execução manual, o campo `limite_ia` muda o máximo de notícias enviadas à IA.
+
+Se a IA falhar (chave inválida, cota), a coleta é salva mesmo assim e o workflow fica **vermelho** — o GitHub avisa por e-mail. Ele também fica vermelho se o site do jornal estiver fora do ar; nesse caso, nada é alterado e a próxima execução busca o que faltou.
+
+Para rodar localmente só a coleta, sem IA:
+
+```bash
+pip install requests beautifulsoup4
+python3 automacao.py --sem-ia
+```
+
+O `npm run build` sincroniza `public/data` automaticamente (`prebuild`).
 
 ### 5. Testes
 
 ```bash
 npm test                                   # 100 testes: guardrails, streaming, contexto, rodadas, Markdown, SNA, busca, perfis, exportação
-python3 -m unittest tests/test_automacao.py tests/test_classificador_jev.py  # coleta e classificação (Jev)
+python3 -m unittest tests/test_automacao.py tests/test_classificador_jev.py  # 40 testes: coleta e classificação (Jev)
 IA_CHAVE=sk-or-v1-… npm run avaliar        # avaliação ao vivo do assistente (gera relatorio-avaliacao.md)
 ```
 
@@ -250,7 +288,7 @@ A avaliação ao vivo faz 14 perguntas a um modelo real e confere as respostas c
 │   │   ├── MetricsOverview.tsx
 │   │   ├── WordCloud.tsx
 │   │   ├── EventsPanel.tsx
-│   │   ├── NetworkGraph.tsx   # vis-network + painel de controle flutuante
+│   │   ├── NetworkGraph.tsx   # Cytoscape.js + painel de controle
 │   │   ├── CausalDiagram.tsx  # React Flow + dagre
 │   │   ├── ActorsTable.tsx
 │   │   ├── NewsTable.tsx
@@ -281,15 +319,21 @@ A avaliação ao vivo faz 14 perguntas a um modelo real e confere as respostas c
 │   │   ├── entidades.ts       # Menções do assistente → links de perfil
 │   │   ├── exportar.ts        # CSV, XLSX (OOXML mínimo) e imagens
 │   │   ├── rotas.ts           # Roteamento por hash e catálogo de módulos
+│   │   ├── motion.tsx         # Animações de entrada e contagem
 │   │   ├── precarregar.ts     # Imports dos chunks sob demanda
 │   │   ├── preferencias.tsx   # Tema, fonte, contraste, movimento
 │   │   └── constantes.ts
 │   ├── types/index.ts
 │   ├── App.tsx
 │   └── main.tsx
-├── netlify.toml
+├── noticias.json, atores.json # Dados de origem, gravados pela coleta
+├── netlify.toml               # Build, cabeçalhos e CSP
 └── vite.config.ts
 ```
+
+### Legado (Streamlit)
+
+O painel React não usa estes arquivos; eles ficam no repositório como referência da primeira versão: `Geral.py`, `utils.py`, `api/`, `lib/`, `grafo_vis.html`, `grafo_sigma.html`, `csv_to_json.py`, o CSV exportado, `requirements.txt`, `pyproject.toml`, `vercel.json` e `.devcontainer/`.
 
 ### Nota sobre os dados
 
@@ -301,6 +345,7 @@ O acervo foi produzido por um pipeline que evoluiu ao longo do tempo, então o J
 
 Desenvolvido por **Gustavo Simas**, mesclando as fronteiras do jornalismo local, engenharia de dados e inteligência artificial.
 
+[![Site](https://img.shields.io/badge/Site-gustavosimas.com-6f9fd8)](https://gustavosimas.com)
 [![GitHub](https://img.shields.io/badge/GitHub-gsimas-181717?logo=github)](https://github.com/gsimas/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-simasgs-0A66C2?logo=linkedin)](https://www.linkedin.com/in/simasgs/)
 [![Medium](https://img.shields.io/badge/Medium-tudoemsimas-black?logo=medium)](https://medium.com/@tudoemsimas)
